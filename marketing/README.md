@@ -4,7 +4,7 @@ Social-ready launch assets for HostHive.
 
 | File | Purpose |
 | --- | --- |
-| `hosthive-showcase.mp4` | 30-second, 1080×1920 vertical social showcase |
+| `hosthive-showcase.mp4` | 30-second, 1080×1920 vertical showcase |
 | `hosthive-showcase-cover.png` | Cover frame: “STOP RENTING GAME SERVERS.” |
 | `hosthive-showcase-caption.txt` | Ready-to-paste caption and hashtags |
 
