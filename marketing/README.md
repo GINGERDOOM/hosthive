@@ -4,9 +4,9 @@ Social-ready launch assets for HostHive.
 
 | File | Purpose |
 | --- | --- |
-| `hosthive-tiktok.mp4` | 30-second, 1080×1920 vertical TikTok/Reels/Shorts showcase |
-| `hosthive-tiktok-cover.png` | Cover frame: “STOP RENTING GAME SERVERS.” |
-| `hosthive-tiktok-caption.txt` | Ready-to-paste caption and hashtags |
+| `hosthive-showcase.mp4` | 30-second, 1080×1920 vertical social showcase |
+| `hosthive-showcase-cover.png` | Cover frame: “STOP RENTING GAME SERVERS.” |
+| `hosthive-showcase-caption.txt` | Ready-to-paste caption and hashtags |
 
 ## Video details
 
