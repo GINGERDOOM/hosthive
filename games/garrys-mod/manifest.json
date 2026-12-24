@@ -1,0 +1,51 @@
+{
+  "id": "garrys-mod",
+  "name": "Garry's Mod",
+  "shortName": "GMod",
+  "tagline": "The sandbox that runs on imagination",
+  "description": "Physics sandbox, roleplay hub and everything in between. HostHive installs the dedicated server and lets you manage addons and maps from the Files tab.",
+  "developer": "Facepunch Studios",
+  "genres": ["Sandbox", "Creative", "Roleplay"],
+  "version": "public",
+  "moduleVersion": "1.2.0",
+  "accent": { "from": "#4FA3D9", "to": "#1F4C6B" },
+  "art": "space",
+  "defaultPort": 27015,
+  "defaultQueryPort": 27016,
+  "protocol": "both",
+  "maxPlayers": 16,
+  "website": "https://gmod.facepunch.com",
+  "docsUrl": "https://wiki.facepunch.com/gmod/Server_Hosting",
+  "install": { "type": "steamcmd", "steamAppId": "4020", "steamBranch": "public", "estimatedSizeMB": 6000, "note": "About 6 GB. Installed anonymously." },
+  "start": {
+    "command": "srcds.exe",
+    "commands": { "win32": "srcds.exe", "linux": "./srcds_run" },
+    "args": ["-console", "-game", "garrysmod", "+map", "{map}", "+maxplayers", "{maxPlayers}", "-port", "{port}"]
+  },
+  "stopCommand": "quit",
+  "stopMethod": "stdin",
+  "configFormat": "cfg",
+  "readyPattern": "Server is now playing|Gameserver logged on",
+  "crashPatterns": ["FATAL|Unable to load"],
+  "settings": [
+    { "key": "hostname", "label": "Server name", "type": "string", "default": "HostHive Sandbox", "file": "garrysmod/cfg/server.cfg" },
+    { "key": "sv_password", "label": "Join password", "type": "password", "default": "", "file": "garrysmod/cfg/server.cfg" },
+    { "key": "rcon_password", "label": "RCON password", "type": "password", "default": "", "file": "garrysmod/cfg/server.cfg" },
+    { "key": "map", "label": "Starting map", "type": "select", "default": "gm_construct", "options": [
+      { "value": "gm_construct", "label": "Construct" },
+      { "value": "gm_flatgrass", "label": "Flatgrass" },
+      { "value": "gm_bigcity", "label": "Big City" }
+    ], "file": "garrysmod/cfg/server.cfg" }
+  ],
+  "files": [
+    { "path": "garrysmod/cfg/server.cfg", "content": "hostname \"HostHive Sandbox\"\nsv_password \"\"\nrcon_password \"\"\n" }
+  ],
+  "consoleRules": [
+    { "pattern": "\"([^\"]+)\" connected", "event": "join", "nameGroup": 1 },
+    { "pattern": "\"([^\"]+)\" disconnected", "event": "leave", "nameGroup": 1 },
+    { "pattern": "Server is now playing", "event": "ready" },
+    { "pattern": "(ERROR|FATAL)", "event": "error" }
+  ],
+  "backupPaths": ["garrysmod/data", "garrysmod/cfg"],
+  "supports": { "whitelist": false, "bans": true, "rcon": true, "workshop": "Steam Workshop", "worldUpload": true }
+}

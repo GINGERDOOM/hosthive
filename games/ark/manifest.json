@@ -1,0 +1,39 @@
+{
+  "id": "ark",
+  "name": "ARK: Survival Evolved",
+  "shortName": "ARK",
+  "tagline": "Dinosaurs, tribes and bases on a hostile island",
+  "description": "Tame, build and survive across a prehistoric world. HostHive runs a dedicated ARK server with automatic SteamCMD installs and crash recovery.",
+  "developer": "Studio Wildcard",
+  "genres": ["Survival", "Open World", "Co-op"],
+  "version": "public",
+  "moduleVersion": "1.2.0",
+  "accent": { "from": "#63A46C", "to": "#25452E" },
+  "art": "forest",
+  "defaultPort": 7777,
+  "defaultQueryPort": 27015,
+  "protocol": "udp",
+  "maxPlayers": 20,
+  "website": "https://playark.com",
+  "docsUrl": "https://ark.wiki.gg/wiki/Dedicated_server",
+  "install": { "type": "steamcmd", "steamAppId": "376030", "steamBranch": "public", "estimatedSizeMB": 22000, "note": "About 22 GB. Installed anonymously." },
+  "start": {
+    "command": "ShooterGame/Binaries/Win64/ShooterGameServer.exe",
+    "commands": { "win32": "ShooterGame/Binaries/Win64/ShooterGameServer.exe", "linux": "./ShooterGame/Binaries/Linux/ShooterGameServer" },
+    "args": ["TheIsland?listen?Port={port}?MaxPlayers={maxPlayers}", "-server", "-log", "-NoBattlEye"]
+  },
+  "stopCommand": "SIGINT",
+  "stopMethod": "signal",
+  "readyPattern": "Server has completed startup|Full Startup",
+  "crashPatterns": ["Fatal error|Exception"],
+  "settings": [],
+  "files": [],
+  "consoleRules": [
+    { "pattern": "(.+) joined this ARK", "event": "join", "nameGroup": 1 },
+    { "pattern": "(.+) left this ARK", "event": "leave", "nameGroup": 1 },
+    { "pattern": "Full Startup", "event": "ready" },
+    { "pattern": "(Fatal|Exception)", "event": "error" }
+  ],
+  "backupPaths": ["ShooterGame/Saved"],
+  "supports": { "whitelist": true, "bans": true, "rcon": true, "worldUpload": true }
+}

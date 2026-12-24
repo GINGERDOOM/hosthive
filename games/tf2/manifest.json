@@ -1,0 +1,54 @@
+{
+  "id": "tf2",
+  "name": "Team Fortress 2",
+  "shortName": "TF2",
+  "tagline": "The classic hat-based war simulator",
+  "description": "Host a TF2 server for your friends with custom maps, instant respawn and silly game modes. SteamCMD handles the install; HostHive handles the rest.",
+  "developer": "Valve",
+  "genres": ["FPS", "Shooter", "Class-based"],
+  "version": "public",
+  "moduleVersion": "1.2.0",
+  "accent": { "from": "#E38B4A", "to": "#7A3A1F" },
+  "art": "dust",
+  "defaultPort": 27015,
+  "defaultQueryPort": 27016,
+  "protocol": "both",
+  "maxPlayers": 24,
+  "website": "https://www.teamfortress.com",
+  "docsUrl": "https://developer.valvesoftware.com/wiki/TF2_Dedicated_Server",
+  "install": { "type": "steamcmd", "steamAppId": "232250", "steamBranch": "public", "estimatedSizeMB": 24000, "note": "About 24 GB. Installed anonymously." },
+  "start": {
+    "command": "srcds.exe",
+    "commands": { "win32": "srcds.exe", "linux": "./srcds_run" },
+    "args": ["-console", "-game", "tf", "+map", "{map}", "+maxplayers", "{maxPlayers}", "-port", "{port}"]
+  },
+  "stopCommand": "quit",
+  "stopMethod": "stdin",
+  "configFormat": "cfg",
+  "readyPattern": "Gameserver logged on|Server is now playing",
+  "crashPatterns": ["FATAL|Unable to load"],
+  "settings": [
+    { "key": "hostname", "label": "Server name", "type": "string", "default": "HostHive TF2", "file": "tf/cfg/server.cfg" },
+    { "key": "rcon_password", "label": "RCON password", "type": "password", "default": "", "file": "tf/cfg/server.cfg" },
+    { "key": "sv_password", "label": "Join password", "type": "password", "default": "", "file": "tf/cfg/server.cfg" },
+    { "key": "map", "label": "Starting map", "type": "select", "default": "ctf_2fort", "options": [
+      { "value": "ctf_2fort", "label": "2Fort" },
+      { "value": "cp_dustbowl", "label": "Dustbowl" },
+      { "value": "cp_badlands", "label": "Badlands" },
+      { "value": "pl_upward", "label": "Upward" },
+      { "value": "koth_harvest_final", "label": "Harvest" }
+    ], "file": "tf/cfg/server.cfg" },
+    { "key": "sv_cheats", "label": "Cheats", "type": "boolean", "default": false, "file": "tf/cfg/server.cfg", "advanced": true }
+  ],
+  "files": [
+    { "path": "tf/cfg/server.cfg", "content": "hostname \"HostHive TF2\"\nrcon_password \"\"\nsv_password \"\"\nsv_cheats 0\n" }
+  ],
+  "consoleRules": [
+    { "pattern": "\"([^\"]+)\" connected", "event": "join", "nameGroup": 1 },
+    { "pattern": "\"([^\"]+)\" disconnected", "event": "leave", "nameGroup": 1 },
+    { "pattern": "Gameserver logged on", "event": "ready" },
+    { "pattern": "(FATAL|ERROR)", "event": "error" }
+  ],
+  "backupPaths": ["tf/cfg", "tf/maps"],
+  "supports": { "whitelist": false, "bans": true, "rcon": true, "workshop": "Steam Workshop", "worldUpload": false }
+}

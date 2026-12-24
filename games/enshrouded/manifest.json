@@ -1,0 +1,46 @@
+{
+  "id": "enshrouded",
+  "name": "Enshrouded",
+  "shortName": "EN",
+  "tagline": "Survival crafting in the Shroud",
+  "description": "A co-op survival action RPG set in a ruined fantasy world. HostHive spins up the dedicated server and exposes the settings you actually need.",
+  "developer": "Keen Games",
+  "genres": ["Survival", "Co-op", "Action RPG"],
+  "version": "public",
+  "moduleVersion": "1.2.0",
+  "accent": { "from": "#9D7BD8", "to": "#47326B" },
+  "art": "forest",
+  "defaultPort": 15636,
+  "defaultQueryPort": 15637,
+  "protocol": "udp",
+  "maxPlayers": 16,
+  "website": "https://www.enshrouded.com",
+  "docsUrl": "https://enshrouded.zendesk.com/hc/en-us/articles/18311141220637",
+  "install": { "type": "steamcmd", "steamAppId": "2278520", "steamBranch": "public", "estimatedSizeMB": 12000, "note": "About 12 GB. Installed anonymously." },
+  "start": {
+    "command": "enshrouded_server.exe",
+    "commands": { "win32": "enshrouded_server.exe", "linux": "./enshrouded_server.exe" },
+    "args": []
+  },
+  "stopCommand": "SIGINT",
+  "stopMethod": "signal",
+  "configFormat": "json",
+  "readyPattern": "Server started|Listening|Game server",
+  "crashPatterns": ["Fatal|Error"],
+  "settings": [
+    { "key": "name", "label": "Server name", "type": "string", "default": "HostHive Enshrouded", "file": "enshrouded_server.json" },
+    { "key": "password", "label": "Join password", "type": "password", "default": "", "file": "enshrouded_server.json" },
+    { "key": "slotCount", "label": "Player slots", "type": "number", "default": 16, "min": 1, "max": 16, "file": "enshrouded_server.json" }
+  ],
+  "files": [
+    { "path": "enshrouded_server.json", "content": "{\n  \"name\": \"HostHive Enshrouded\",\n  \"password\": \"\",\n  \"slotCount\": 16,\n  \"gamePort\": 15636,\n  \"queryPort\": 15637\n}\n" }
+  ],
+  "consoleRules": [
+    { "pattern": "(.+) joined", "event": "join", "nameGroup": 1 },
+    { "pattern": "(.+) left", "event": "leave", "nameGroup": 1 },
+    { "pattern": "Server started", "event": "ready" },
+    { "pattern": "(Error|Exception)", "event": "error" }
+  ],
+  "backupPaths": ["savegame"],
+  "supports": { "whitelist": false, "bans": true, "rcon": false, "worldUpload": true }
+}

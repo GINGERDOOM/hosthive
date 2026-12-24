@@ -1,0 +1,86 @@
+{
+  "id": "cs2",
+  "name": "Counter-Strike 2",
+  "shortName": "CS2",
+  "tagline": "Premier tactical FPS · dedicated servers",
+  "description": "Run your own CS2 dedicated server for scrims, community nights or a LAN. SteamCMD handles updates, HostHive generates a server.cfg and gives your friends a one-click connect address.",
+  "developer": "Valve",
+  "genres": ["FPS", "Competitive", "Shooter"],
+  "version": "public",
+  "branches": ["public"],
+  "moduleVersion": "1.2.0",
+  "accent": { "from": "#F0A23C", "to": "#8C4B1F" },
+  "art": "dust",
+  "defaultPort": 27015,
+  "defaultQueryPort": 27016,
+  "protocol": "both",
+  "maxPlayers": 10,
+  "website": "https://www.counter-strike.net",
+  "docsUrl": "https://developer.valvesoftware.com/wiki/Counter-Strike_2_Dedicated_Server",
+  "featured": true,
+  "official": true,
+  "install": {
+    "type": "steamcmd",
+    "steamAppId": "730",
+    "steamBranch": "public",
+    "estimatedSizeMB": 38000,
+    "note": "About 37 GB. A Steam Game Server Login Token is required for public listing; LAN play works without one."
+  },
+  "start": {
+    "command": "game/bin/win64/cs2.exe",
+    "commands": {
+      "win32": "game/bin/win64/cs2.exe",
+      "linux": "./game/bin/linuxsteamrt64/cs2"
+    },
+    "args": ["-dedicated", "+port", "{port}", "+game_type", "0", "+game_mode", "1", "+map", "{map}", "+maxplayers", "{maxPlayers}", "+sv_lan", "{lan}"]
+  },
+  "stopCommand": "quit",
+  "stopMethod": "stdin",
+  "configFormat": "cfg",
+  "readyPattern": "Game server .* is now playing|Server is now playing|SteamNetworkingSockets",
+  "crashPatterns": ["Unable to load|FATAL ERROR|Could not load"],
+  "settings": [
+    { "key": "hostname", "label": "Server name", "type": "string", "default": "HostHive CS2 Server", "file": "game/csgo/cfg/server.cfg" },
+    { "key": "rcon_password", "label": "RCON password", "description": "Used by admins and HostHive's remote console.", "type": "password", "default": "", "file": "game/csgo/cfg/server.cfg" },
+    { "key": "sv_password", "label": "Join password", "description": "Leave blank for an open server.", "type": "password", "default": "", "file": "game/csgo/cfg/server.cfg" },
+    { "key": "map", "label": "Starting map", "type": "select", "default": "de_dust2", "options": [
+      { "value": "de_dust2", "label": "Dust II" },
+      { "value": "de_mirage", "label": "Mirage" },
+      { "value": "de_inferno", "label": "Inferno" },
+      { "value": "de_nuke", "label": "Nuke" },
+      { "value": "de_ancient", "label": "Ancient" },
+      { "value": "de_anubis", "label": "Anubis" }
+    ] },
+    { "key": "lan", "label": "LAN mode", "description": "Hide from the public browser and allow LAN connections.", "type": "boolean", "default": false },
+    { "key": "mp_maxrounds", "label": "Max rounds", "type": "number", "default": 24, "min": 1, "max": 99, "file": "game/csgo/cfg/server.cfg", "advanced": true },
+    { "key": "mp_friendlyfire", "label": "Friendly fire", "type": "boolean", "default": false, "file": "game/csgo/cfg/server.cfg", "advanced": true },
+    { "key": "sv_cheats", "label": "Cheats", "type": "boolean", "default": false, "file": "game/csgo/cfg/server.cfg", "advanced": true }
+  ],
+  "files": [
+    { "path": "game/csgo/cfg/server.cfg", "content": "hostname \"HostHive CS2 Server\"\nrcon_password \"\"\nsv_password \"\"\nsv_lan 0\nmp_maxrounds 24\nmp_friendlyfire 0\nsv_cheats 0\nmp_autoteambalance 1\nmp_limitteams 2\n" }
+  ],
+  "consoleRules": [
+    { "pattern": "\"([^\"]+)\" connected, address", "event": "join", "nameGroup": 1 },
+    { "pattern": "\"([^\"]+)\" disconnected", "event": "leave", "nameGroup": 1 },
+    { "pattern": "\"([^\"]+)\" say \"(.*)\"", "event": "chat", "nameGroup": 1, "messageGroup": 2 },
+    { "pattern": "Server is now playing|SteamNetworkingSockets", "event": "ready" },
+    { "pattern": "(FATAL ERROR|Unable to load|Segmentation fault)", "event": "error" }
+  ],
+  "playerQuery": {
+    "command": "status",
+    "pattern": "^#\\s+\\d+\\s+\\d+\\s+\"([^\"]+)\"",
+    "nameGroup": 1
+  },
+  "backupPaths": ["game/csgo/cfg", "game/csgo/addons"],
+  "adminCommands": {
+    "kick": "kick {player}",
+    "ban": "banid 0 {player}"
+  },
+  "supports": {
+    "whitelist": false,
+    "bans": true,
+    "rcon": true,
+    "workshop": "Steam Workshop",
+    "worldUpload": false
+  }
+}

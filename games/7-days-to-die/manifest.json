@@ -1,0 +1,42 @@
+{
+  "id": "7-days-to-die",
+  "name": "7 Days to Die",
+  "shortName": "7DTD",
+  "tagline": "Zombie survival, crafting and horde nights",
+  "description": "A unique blend of first-person shooter, survival horror and tower defence. HostHive runs the dedicated server and gives you a live console, scheduled restarts and automatic backups.",
+  "developer": "The Fun Pimps",
+  "genres": ["Survival", "Zombies", "Co-op"],
+  "version": "public",
+  "moduleVersion": "1.2.0",
+  "accent": { "from": "#C9762F", "to": "#5C2C14" },
+  "art": "crimson",
+  "defaultPort": 26900,
+  "defaultQueryPort": 26901,
+  "protocol": "both",
+  "maxPlayers": 8,
+  "website": "https://7daystodie.com",
+  "docsUrl": "https://7daystodie.fandom.com/wiki/Server_Configuration",
+  "install": { "type": "steamcmd", "steamAppId": "294420", "steamBranch": "public", "estimatedSizeMB": 12000, "note": "About 12 GB. Installed anonymously." },
+  "start": {
+    "command": "startserver.bat",
+    "commands": { "win32": "startserver.bat", "linux": "./startserver.sh", "darwin": "./startserver.sh" },
+    "args": ["-configfile=serverconfig.xml", "-dedicated"],
+    "useShell": true
+  },
+  "stopCommand": "shutdown",
+  "stopMethod": "stdin",
+  "readyPattern": "StartGame done|Game started|Server ready",
+  "crashPatterns": ["ERR|Exception"],
+  "settings": [],
+  "files": [
+    { "path": "serverconfig.xml", "content": "<?xml version=\"1.0\"?>\n<ServerSettings>\n  <property name=\"ServerName\" value=\"HostHive Server\"/>\n  <property name=\"ServerPort\" value=\"26900\"/>\n  <property name=\"ServerMaxPlayerCount\" value=\"8\"/>\n  <property name=\"GameWorld\" value=\"Navezgane\"/>\n  <property name=\"GameDifficulty\" value=\"2\"/>\n  <property name=\"ServerPassword\" value=\"\"/>\n</ServerSettings>\n" }
+  ],
+  "consoleRules": [
+    { "pattern": "Player (.*) joined", "event": "join", "nameGroup": 1 },
+    { "pattern": "Player (.*) disconnected", "event": "leave", "nameGroup": 1 },
+    { "pattern": "StartGame done|Game started", "event": "ready" },
+    { "pattern": "(ERR|Exception|ERROR)", "event": "error" }
+  ],
+  "backupPaths": ["Saves", "serverconfig.xml"],
+  "supports": { "whitelist": true, "bans": true, "rcon": false, "worldUpload": true }
+}

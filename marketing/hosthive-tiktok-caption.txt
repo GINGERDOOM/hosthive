@@ -1,0 +1,5 @@
+I built a free, open-source alternative to renting game servers. HostHive runs Minecraft, Valheim, CS2 + 11 more on your own PC — no accounts, no subscriptions, no telemetry.
+
+Free & open source · MIT licensed · Windows, macOS, Linux
+
+#gaming #minecraft #pcgaming #opensource #selfhosted #indiedev

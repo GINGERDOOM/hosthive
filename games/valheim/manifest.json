@@ -1,0 +1,65 @@
+{
+  "id": "valheim",
+  "name": "Valheim",
+  "shortName": "VH",
+  "tagline": "Viking survival in the tenth world",
+  "description": "A brutal exploration and survival game for 1–10 players, set in a procedurally generated Norse world. HostHive installs the dedicated server through SteamCMD and keeps your world safe with scheduled backups.",
+  "developer": "Iron Gate Studio",
+  "genres": ["Survival", "Co-op", "Open World"],
+  "version": "public",
+  "branches": ["public", "public-test"],
+  "moduleVersion": "1.2.0",
+  "accent": { "from": "#D98E4A", "to": "#7A3E2A" },
+  "art": "forest",
+  "defaultPort": 2456,
+  "defaultQueryPort": 2457,
+  "protocol": "udp",
+  "maxPlayers": 10,
+  "website": "https://www.valheimgame.com",
+  "docsUrl": "https://valheim.fandom.com/wiki/Dedicated_server",
+  "featured": true,
+  "official": true,
+  "install": {
+    "type": "steamcmd",
+    "steamAppId": "896660",
+    "steamBranch": "public",
+    "estimatedSizeMB": 2600,
+    "note": "Installed anonymously through SteamCMD. No Steam account required."
+  },
+  "start": {
+    "command": "./valheim_server.x86_64",
+    "commands": {
+      "win32": "valheim_server.exe",
+      "linux": "./valheim_server.x86_64"
+    },
+    "args": ["-name", "{serverName}", "-port", "{port}", "-world", "{world}", "-password", "{password}", "-public", "{public}"]
+  },
+  "stopCommand": "SIGINT",
+  "stopMethod": "signal",
+  "configFormat": "properties",
+  "readyPattern": "Game server connected|DungeonDB\\.Awake|Game server initialized",
+  "crashPatterns": ["Failed to bind socket|Game server could not be started"],
+  "settings": [
+    { "key": "world", "label": "World name", "description": "A folder is created with this name. Changing it starts a fresh world.", "type": "string", "default": "Dedicated" },
+    { "key": "password", "label": "Server password", "description": "Minimum 5 characters. Players need this to join.", "type": "password", "default": "hosthive" },
+    { "key": "public", "label": "Public server", "description": "List the server in the public community browser.", "type": "boolean", "default": false }
+  ],
+  "files": [
+    { "path": "adminlist.txt", "content": "# Add one SteamID64 per line to grant admin commands.\n" },
+    { "path": "bannedlist.txt", "content": "# Add one SteamID64 per line to ban a player.\n" },
+    { "path": "permittedlist.txt", "content": "# When present, only SteamID64s in this file may join.\n" }
+  ],
+  "consoleRules": [
+    { "pattern": "Got character ZDOID from ([^\\s:]+)", "event": "join", "nameGroup": 1 },
+    { "pattern": "Closing socket ([0-9]+)", "event": "leave", "nameGroup": 1 },
+    { "pattern": "Game server connected", "event": "ready" },
+    { "pattern": "(Error|Exception|failed)", "event": "error" }
+  ],
+  "backupPaths": ["worlds_local", "adminlist.txt", "bannedlist.txt", "permittedlist.txt"],
+  "supports": {
+    "whitelist": true,
+    "bans": true,
+    "rcon": false,
+    "worldUpload": true
+  }
+}

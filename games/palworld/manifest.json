@@ -1,0 +1,40 @@
+{
+  "id": "palworld",
+  "name": "Palworld",
+  "shortName": "PAL",
+  "tagline": "Co-op creature collecting with a factory problem",
+  "description": "Build a base, catch Pals and take on bosses with up to 32 friends. HostHive installs the official dedicated server via SteamCMD and keeps it updated between sessions.",
+  "developer": "Pocketpair",
+  "genres": ["Survival", "Co-op", "Open World"],
+  "version": "public",
+  "branches": ["public"],
+  "moduleVersion": "1.2.0",
+  "accent": { "from": "#6FC7E8", "to": "#2D6E8E" },
+  "art": "island",
+  "defaultPort": 8211,
+  "defaultQueryPort": 27015,
+  "protocol": "udp",
+  "maxPlayers": 32,
+  "website": "https://www.palworldgame.com",
+  "docsUrl": "https://tech.palworldgame.com/settings-and-operation/arguments",
+  "install": { "type": "steamcmd", "steamAppId": "2394010", "steamBranch": "public", "estimatedSizeMB": 8000, "note": "About 8 GB. Installed anonymously." },
+  "start": {
+    "command": "PalServer.exe",
+    "commands": { "win32": "PalServer.exe", "linux": "./PalServer.sh" },
+    "args": ["-port={port}", "-players={maxPlayers}", "-publiclobby"]
+  },
+  "stopCommand": "SIGINT",
+  "stopMethod": "signal",
+  "readyPattern": "Setting Up Palworld Server|Server started|Running PalServer",
+  "crashPatterns": ["Failed to start|Error:"],
+  "settings": [],
+  "files": [],
+  "consoleRules": [
+    { "pattern": "(.+) joined the server", "event": "join", "nameGroup": 1 },
+    { "pattern": "(.+) left the server", "event": "leave", "nameGroup": 1 },
+    { "pattern": "Setting Up Palworld Server", "event": "ready" },
+    { "pattern": "(Error|Exception)", "event": "error" }
+  ],
+  "backupPaths": ["Pal/Saved"],
+  "supports": { "whitelist": false, "bans": true, "rcon": true, "worldUpload": true }
+}

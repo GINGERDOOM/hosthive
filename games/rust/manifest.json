@@ -1,0 +1,39 @@
+{
+  "id": "rust",
+  "name": "Rust",
+  "shortName": "RUST",
+  "tagline": "Survive. Loot. Raid. Repeat.",
+  "description": "Facepunch's unforgiving survival sandbox. HostHive installs RustDedicated, writes a sensible startup command and gives you console access, scheduled wipes and backups.",
+  "developer": "Facepunch Studios",
+  "genres": ["Survival", "PvP", "Open World"],
+  "version": "public",
+  "moduleVersion": "1.2.0",
+  "accent": { "from": "#C96C45", "to": "#5A2A1D" },
+  "art": "dust",
+  "defaultPort": 28015,
+  "defaultQueryPort": 28017,
+  "protocol": "both",
+  "maxPlayers": 50,
+  "website": "https://rust.facepunch.com",
+  "docsUrl": "https://wiki.facepunch.com/rust/Setting-up-a-Rust-server",
+  "install": { "type": "steamcmd", "steamAppId": "258550", "steamBranch": "public", "estimatedSizeMB": 16000, "note": "About 16 GB. Installed anonymously." },
+  "start": {
+    "command": "RustDedicated.exe",
+    "commands": { "win32": "RustDedicated.exe", "linux": "./RustDedicated" },
+    "args": ["-batchmode", "+server.port", "{port}", "+server.maxplayers", "{maxPlayers}", "+server.hostname", "{serverName}", "+server.identity", "hosthive", "+server.level", "Procedural Map"]
+  },
+  "stopCommand": "quit",
+  "stopMethod": "stdin",
+  "readyPattern": "Server startup complete|Server has started",
+  "crashPatterns": ["Fatal|Exception|Error"],
+  "settings": [],
+  "files": [],
+  "consoleRules": [
+    { "pattern": "(.+) has joined", "event": "join", "nameGroup": 1 },
+    { "pattern": "(.+) has left", "event": "leave", "nameGroup": 1 },
+    { "pattern": "Server startup complete", "event": "ready" },
+    { "pattern": "(Fatal|Exception|ERROR)", "event": "error" }
+  ],
+  "backupPaths": ["server/hosthive"],
+  "supports": { "whitelist": true, "bans": true, "rcon": true, "workshop": "Steam Workshop", "worldUpload": true }
+}

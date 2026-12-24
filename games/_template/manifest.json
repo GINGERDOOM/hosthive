@@ -1,0 +1,65 @@
+{
+  "id": "my-game",
+  "name": "My Game",
+  "shortName": "MG",
+  "tagline": "One line describing the game",
+  "description": "A longer description shown in the Game Library and on the create-server screen. Explain what HostHive will download and how the server is launched.",
+  "developer": "Studio Name",
+  "genres": ["Sandbox"],
+  "version": "public",
+  "branches": ["public"],
+  "moduleVersion": "1.0.0",
+  "accent": { "from": "#F6A623", "to": "#8A5310" },
+  "art": "blocks",
+  "defaultPort": 27015,
+  "protocol": "udp",
+  "maxPlayers": 16,
+  "website": "https://example.com",
+  "docsUrl": "https://example.com/server-docs",
+  "install": {
+    "type": "steamcmd",
+    "steamAppId": "000000",
+    "steamBranch": "public",
+    "estimatedSizeMB": 5000,
+    "note": "Explain what is downloaded and whether an account is required."
+  },
+  "start": {
+    "command": "server.exe",
+    "commands": { "win32": "server.exe", "linux": "./server" },
+    "args": ["-port", "{port}", "-maxplayers", "{maxPlayers}"]
+  },
+  "stopCommand": "quit",
+  "stopMethod": "stdin",
+  "configFormat": "properties",
+  "readyPattern": "Server started|Listening on",
+  "crashPatterns": ["FATAL|Exception"],
+  "settings": [
+    {
+      "key": "motd",
+      "label": "Message of the day",
+      "type": "string",
+      "default": "Welcome!",
+      "file": "server.properties"
+    }
+  ],
+  "files": [
+    { "path": "server.properties", "content": "motd=Welcome!\n" }
+  ],
+  "consoleRules": [
+    { "pattern": "(\\w+) joined the game", "event": "join", "nameGroup": 1 },
+    { "pattern": "(\\w+) left the game", "event": "leave", "nameGroup": 1 },
+    { "pattern": "Server started", "event": "ready" },
+    { "pattern": "(ERROR|Exception)", "event": "error" }
+  ],
+  "playerQuery": {
+    "command": "list",
+    "pattern": "players online:\\s*(.+)",
+    "nameGroup": 1
+  },
+  "supports": {
+    "whitelist": true,
+    "bans": true,
+    "rcon": false,
+    "worldUpload": true
+  }
+}

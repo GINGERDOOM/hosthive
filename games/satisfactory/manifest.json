@@ -1,0 +1,38 @@
+{
+  "id": "satisfactory",
+  "name": "Satisfactory",
+  "shortName": "SF",
+  "tagline": "First-person factory building on an alien world",
+  "description": "Build mega-factories with friends on a beautiful alien planet. HostHive installs the official dedicated server and keeps your save safe.",
+  "developer": "Coffee Stain Studios",
+  "genres": ["Automation", "Open World", "Co-op"],
+  "version": "public",
+  "moduleVersion": "1.2.0",
+  "accent": { "from": "#E2934A", "to": "#6B3B1E" },
+  "art": "factory",
+  "defaultPort": 7777,
+  "protocol": "both",
+  "maxPlayers": 4,
+  "website": "https://www.satisfactorygame.com",
+  "docsUrl": "https://satisfactory.wiki.gg/wiki/Dedicated_servers",
+  "install": { "type": "steamcmd", "steamAppId": "1690800", "steamBranch": "public", "estimatedSizeMB": 15000, "note": "About 15 GB. Installed anonymously." },
+  "start": {
+    "command": "FactoryServer.exe",
+    "commands": { "win32": "FactoryServer.exe", "linux": "./FactoryServer.sh" },
+    "args": ["-Port={port}", "-log"]
+  },
+  "stopCommand": "quit",
+  "stopMethod": "stdin",
+  "readyPattern": "Server started|FactoryServer|GameEngine",
+  "crashPatterns": ["Fatal error|LogInit: Error"],
+  "settings": [],
+  "files": [],
+  "consoleRules": [
+    { "pattern": "(.+) has joined", "event": "join", "nameGroup": 1 },
+    { "pattern": "(.+) has left", "event": "leave", "nameGroup": 1 },
+    { "pattern": "Server started", "event": "ready" },
+    { "pattern": "(Fatal error|Error)", "event": "error" }
+  ],
+  "backupPaths": ["FactoryGame/Saved"],
+  "supports": { "whitelist": false, "bans": false, "rcon": false, "worldUpload": true }
+}

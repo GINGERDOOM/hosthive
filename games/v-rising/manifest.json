@@ -1,0 +1,39 @@
+{
+  "id": "v-rising",
+  "name": "V Rising",
+  "shortName": "VR",
+  "tagline": "Build a castle, hunt for blood",
+  "description": "A gothic survival ARPG where you play as a vampire. HostHive runs the dedicated server with automatic updates and backups.",
+  "developer": "Stunlock Studios",
+  "genres": ["Survival", "Action RPG", "PvP"],
+  "version": "public",
+  "moduleVersion": "1.2.0",
+  "accent": { "from": "#B34B6F", "to": "#4A1C2F" },
+  "art": "crimson",
+  "defaultPort": 9876,
+  "defaultQueryPort": 9877,
+  "protocol": "udp",
+  "maxPlayers": 40,
+  "website": "https://playvrising.com",
+  "docsUrl": "https://playvrising.com/dedicatedservers",
+  "install": { "type": "steamcmd", "steamAppId": "1829350", "steamBranch": "public", "estimatedSizeMB": 8000, "note": "About 8 GB. Installed anonymously." },
+  "start": {
+    "command": "VRisingServer.exe",
+    "commands": { "win32": "VRisingServer.exe", "linux": "./VRisingServer" },
+    "args": ["-persistentDataPath", ".", "-logFile", "VRisingServer.log"]
+  },
+  "stopCommand": "SIGINT",
+  "stopMethod": "signal",
+  "readyPattern": "Server started|StartServer|Listening",
+  "crashPatterns": ["Fatal|Exception"],
+  "settings": [],
+  "files": [],
+  "consoleRules": [
+    { "pattern": "(.+) joined the server", "event": "join", "nameGroup": 1 },
+    { "pattern": "(.+) left the server", "event": "leave", "nameGroup": 1 },
+    { "pattern": "Server started", "event": "ready" },
+    { "pattern": "(Fatal|Exception)", "event": "error" }
+  ],
+  "backupPaths": ["save-data"],
+  "supports": { "whitelist": true, "bans": true, "rcon": false, "worldUpload": true }
+}

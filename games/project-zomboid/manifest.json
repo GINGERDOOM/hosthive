@@ -1,0 +1,51 @@
+{
+  "id": "project-zomboid",
+  "name": "Project Zomboid",
+  "shortName": "PZ",
+  "tagline": "This is how you died — with friends",
+  "description": "A hardcore zombie survival sim with deep sandbox options. HostHive launches the dedicated server, generates a config and keeps your save backed up before every restart.",
+  "developer": "The Indie Stone",
+  "genres": ["Survival", "Zombies", "Co-op"],
+  "version": "public",
+  "branches": ["public", "b41multiplayer"],
+  "moduleVersion": "1.2.0",
+  "accent": { "from": "#B4533F", "to": "#5B2620" },
+  "art": "city",
+  "defaultPort": 16261,
+  "defaultQueryPort": 16262,
+  "protocol": "udp",
+  "maxPlayers": 32,
+  "website": "https://projectzomboid.com",
+  "docsUrl": "https://pzwiki.net/wiki/Dedicated_server",
+  "install": { "type": "steamcmd", "steamAppId": "380870", "steamBranch": "public", "estimatedSizeMB": 4500, "note": "About 4.5 GB. Installed anonymously." },
+  "start": {
+    "command": "StartServer64.bat",
+    "commands": { "win32": "StartServer64.bat", "linux": "./start-server.sh", "darwin": "./start-server.sh" },
+    "args": ["-servername", "{serverName}", "-port", "{port}"],
+    "useShell": true
+  },
+  "stopCommand": "quit",
+  "stopMethod": "stdin",
+  "configFormat": "ini",
+  "readyPattern": "SERVER STARTED|Server started",
+  "crashPatterns": ["Exception|failed to start"],
+  "settings": [
+    { "key": "PublicName", "label": "Server name", "type": "string", "default": "HostHive Survival", "file": "Server/{serverName}.ini" },
+    { "key": "PublicDescription", "label": "Description", "type": "string", "default": "Stay alive.", "file": "Server/{serverName}.ini" },
+    { "key": "Password", "label": "Join password", "type": "password", "default": "", "file": "Server/{serverName}.ini" },
+    { "key": "MaxPlayers", "label": "Max players", "type": "number", "default": 16, "min": 1, "max": 100, "file": "Server/{serverName}.ini" },
+    { "key": "PVP", "label": "PvP", "type": "boolean", "default": true, "file": "Server/{serverName}.ini" },
+    { "key": "Public", "label": "Public server", "type": "boolean", "default": false, "file": "Server/{serverName}.ini" }
+  ],
+  "files": [
+    { "path": "Server/{serverName}.ini", "content": "PublicName=HostHive Survival\nPublicDescription=Stay alive.\nPassword=\nMaxPlayers=16\nPVP=true\nPublic=false\nPauseEmpty=true\nGlobalChat=true\n" }
+  ],
+  "consoleRules": [
+    { "pattern": "(.+) has joined the server", "event": "join", "nameGroup": 1 },
+    { "pattern": "(.+) has left the server", "event": "leave", "nameGroup": 1 },
+    { "pattern": "SERVER STARTED", "event": "ready" },
+    { "pattern": "(Exception|ERROR)", "event": "error" }
+  ],
+  "backupPaths": ["Saves", "Server"],
+  "supports": { "whitelist": true, "bans": true, "rcon": false, "worldUpload": true }
+}

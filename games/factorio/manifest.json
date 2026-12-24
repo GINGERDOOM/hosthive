@@ -1,0 +1,85 @@
+{
+  "id": "factorio",
+  "name": "Factorio",
+  "shortName": "FCT",
+  "tagline": "Automate. Optimise. Grow the factory.",
+  "description": "The factory must grow — together. HostHive runs the official Factorio headless server, generates a map on first launch and exposes the settings that matter without making you hand-edit JSON.",
+  "developer": "Wube Software",
+  "genres": ["Automation", "Strategy", "Co-op"],
+  "version": "stable",
+  "moduleVersion": "1.2.0",
+  "accent": { "from": "#F2A03D", "to": "#8A4B17" },
+  "art": "factory",
+  "defaultPort": 34197,
+  "protocol": "udp",
+  "maxPlayers": 16,
+  "website": "https://factorio.com",
+  "docsUrl": "https://wiki.factorio.com/Multiplayer",
+  "featured": true,
+  "official": true,
+  "install": {
+    "type": "manual",
+    "estimatedSizeMB": 350,
+    "note": "Factorio's headless server needs a factorio.com account. Drop the extracted server files into the server folder, then press Start — HostHive creates the map for you."
+  },
+  "start": {
+    "command": "./bin/x64/factorio",
+    "commands": {
+      "win32": "bin/x64/factorio.exe",
+      "linux": "./bin/x64/factorio",
+      "darwin": "./bin/x64/factorio"
+    },
+    "args": ["--start-server", "saves/{save}", "--server-settings", "server-settings.json", "--port", "{port}"]
+  },
+  "postInstall": {
+    "command": "./bin/x64/factorio",
+    "commands": {
+      "win32": "bin/x64/factorio.exe",
+      "linux": "./bin/x64/factorio",
+      "darwin": "./bin/x64/factorio"
+    },
+    "args": ["--create", "saves/{save}"],
+    "timeoutMs": 180000
+  },
+  "stopCommand": "SIGINT",
+  "stopMethod": "signal",
+  "configFormat": "json",
+  "readyPattern": "Hosting game at|changing state from\\(Creating game\\) to\\(In game\\)",
+  "crashPatterns": ["Cannot open file|Failed to load|Error while running"],
+  "settings": [
+    { "key": "name", "label": "Public name", "type": "string", "default": "HostHive Factory", "file": "server-settings.json" },
+    { "key": "description", "label": "Description", "type": "string", "default": "A factory hosted with HostHive.", "file": "server-settings.json" },
+    { "key": "visibility", "label": "Visibility", "type": "select", "default": "friends", "options": [
+      { "value": "public", "label": "Public" },
+      { "value": "friends", "label": "Friends only" },
+      { "value": "lan", "label": "LAN only" }
+    ], "file": "server-settings.json" },
+    { "key": "game_password", "label": "Join password", "type": "password", "default": "", "file": "server-settings.json" },
+    { "key": "max_players", "label": "Max players", "type": "number", "default": 16, "min": 1, "max": 255, "file": "server-settings.json" },
+    { "key": "require_user_verification", "label": "Require verified accounts", "type": "boolean", "default": true, "file": "server-settings.json", "advanced": true },
+    { "key": "autosave_interval", "label": "Autosave interval", "type": "number", "default": 10, "min": 1, "max": 60, "unit": "minutes", "file": "server-settings.json", "advanced": true },
+    { "key": "save", "label": "Save file", "description": "Created automatically inside saves/ on first start.", "type": "string", "default": "hosthive.zip", "advanced": true }
+  ],
+  "files": [
+    { "path": "saves/.keep", "content": "" },
+    { "path": "server-settings.json", "content": "{\n  \"name\": \"HostHive Factory\",\n  \"description\": \"A factory hosted with HostHive.\",\n  \"tags\": [\"hosthive\", \"coop\"],\n  \"max_players\": 16,\n  \"visibility\": \"friends\",\n  \"game_password\": \"\",\n  \"require_user_verification\": true,\n  \"autosave_interval\": 10\n}\n" }
+  ],
+  "consoleRules": [
+    { "pattern": "\\[JOIN\\] (.+?) joined", "event": "join", "nameGroup": 1 },
+    { "pattern": "\\[LEAVE\\] (.+?) left", "event": "leave", "nameGroup": 1 },
+    { "pattern": "Hosting game at", "event": "ready" },
+    { "pattern": "(Error|Exception|Cannot open)", "event": "error" }
+  ],
+  "playerQuery": {
+    "command": "/players",
+    "pattern": "Online players \\(([0-9]+)\\):(.*)",
+    "nameGroup": 2
+  },
+  "backupPaths": ["saves", "server-settings.json"],
+  "supports": {
+    "whitelist": false,
+    "bans": false,
+    "rcon": false,
+    "worldUpload": true
+  }
+}
