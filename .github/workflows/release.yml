@@ -121,13 +121,13 @@ jobs:
 
             ## Downloads
 
-            - **Windows** — `HostHive-1.2.0-x64-setup.exe` (installer) or `HostHive-1.2.0-x64-portable.exe`
-            - **macOS** — `HostHive-1.2.0-x64-mac.zip` (Intel) or `HostHive-1.2.0-arm64-mac.zip` (Apple Silicon)
-            - **Linux** — `HostHive-1.2.0-x64.AppImage` or `HostHive-1.2.0-x64.deb`
+            - **Windows** - `HostHive-1.2.0-x64-setup.exe` (installer) or `HostHive-1.2.0-x64-portable.exe`
+            - **macOS** - `HostHive-1.2.0-x64-mac.zip` (Intel) or `HostHive-1.2.0-arm64-mac.zip` (Apple Silicon)
+            - **Linux** - `HostHive-1.2.0-x86_64.AppImage` or `HostHive-1.2.0-amd64.deb`
 
             ## Install notes
 
-            - macOS builds are unsigned ZIPs. Unzip, then right-click **HostHive.app** → **Open** the first time.
+            - macOS builds are unsigned ZIPs. Unzip, then right-click **HostHive.app** -> **Open** the first time.
             - Windows builds are unsigned; SmartScreen may ask for confirmation.
             - Linux AppImage: `chmod +x HostHive-*.AppImage` before launching.
 
