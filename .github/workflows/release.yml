@@ -116,11 +116,25 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           name: HostHive ${{ github.ref_name }}
-          generate_release_notes: true
+          body: |
+            Free, local-first game server hosting for Windows, macOS and Linux.
+
+            ## Downloads
+
+            - **Windows** — `HostHive-1.2.0-x64-setup.exe` (installer) or `HostHive-1.2.0-x64-portable.exe`
+            - **macOS** — `HostHive-1.2.0-x64-mac.zip` (Intel) or `HostHive-1.2.0-arm64-mac.zip` (Apple Silicon)
+            - **Linux** — `HostHive-1.2.0-x64.AppImage` or `HostHive-1.2.0-x64.deb`
+
+            ## Install notes
+
+            - macOS builds are unsigned ZIPs. Unzip, then right-click **HostHive.app** → **Open** the first time.
+            - Windows builds are unsigned; SmartScreen may ask for confirmation.
+            - Linux AppImage: `chmod +x HostHive-*.AppImage` before launching.
+
+            HostHive is MIT licensed. See the [README](https://github.com/GINGERDOOM/hosthive#readme) for the full feature list and game modules.
           fail_on_unmatched_files: true
           files: |
             artifacts/**/*.exe
-            artifacts/**/*.dmg
             artifacts/**/*.zip
             artifacts/**/*.AppImage
             artifacts/**/*.deb

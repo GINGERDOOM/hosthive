@@ -109,8 +109,11 @@ Download the latest installer from [Releases](https://github.com/GINGERDOOM/host
 currently unsigned, so Windows SmartScreen and macOS Gatekeeper will ask for confirmation.
 
 - **Windows** — `HostHive-1.2.0-x64-setup.exe` (installer) or `HostHive-1.2.0-x64-portable.exe`
-- **macOS** — `HostHive-1.2.0-x64.dmg` (Intel) or `HostHive-1.2.0-arm64.dmg` (Apple Silicon)
+- **macOS** — `HostHive-1.2.0-x64-mac.zip` (Intel) or `HostHive-1.2.0-arm64-mac.zip` (Apple Silicon)
 - **Linux** — `HostHive-1.2.0-x64.AppImage` or `HostHive-1.2.0-x64.deb`
+
+macOS builds are unsigned ZIPs: unzip, then right-click **HostHive.app** → **Open** the first time. On Linux,
+make the AppImage executable with `chmod +x HostHive-*.AppImage` before launching.
 
 ### From source
 
