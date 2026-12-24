@@ -19,18 +19,6 @@
 
 ![HostHive dashboard](docs/screenshots/dashboard.png)
 
-## Watch the 30-second showcase
-
-<p align="center">
-  <a href="marketing/hosthive-tiktok.mp4">
-    <img src="marketing/hosthive-tiktok-cover.png" alt="HostHive 30-second TikTok showcase" width="320" />
-  </a>
-</p>
-
-A vertical 1080×1920 tour of the dashboard, live console, 14-game library, one-click install flow, backups,
-player moderation and light theme. The [MP4](marketing/hosthive-tiktok.mp4) and
-[caption copy](marketing/hosthive-tiktok-caption.txt) live in `marketing/`.
-
 ## Why HostHive?
 
 Game server panels are either locked behind a monthly fee, buried in YAML, or assume you already know what
