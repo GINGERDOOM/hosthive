@@ -84,13 +84,13 @@ jobs:
               --app-bundle-id=com.hosthive.app \
               --app-version="$VERSION" \
               --build-version="$VERSION" \
-              --icon=package-mac/icon.icns \
+              --icon="$PWD/build/icon.icns" \
               --extra-resource=package-mac/games \
               --extra-resource=package-mac/icon.png \
               --ignore='/(games|icon\.png|icon\.icns|package-lock\.json)($|/)'
           done
           for ARCH in x64 arm64; do
-            (cd "release-mac/HostHive-darwin-$ARCH" && zip -qry -y "../../HostHive-${VERSION}-${ARCH}-mac.zip" HostHive.app)
+            (cd "release-mac/HostHive-darwin-$ARCH" && zip -qry -y "../HostHive-${VERSION}-${ARCH}-mac.zip" HostHive.app)
           done
           ls -lh release-mac/*.zip
       - uses: actions/upload-artifact@v4
