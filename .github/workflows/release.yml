@@ -64,19 +64,22 @@ jobs:
       - name: Package macOS apps
         run: |
           set -euo pipefail
+          ROOT=$(pwd)
           VERSION=$(node -p "require('./package.json').version")
-          rm -rf package-mac release-mac
-          mkdir -p package-mac
-          cp -R out package-mac/out
-          cp package.json package-lock.json package-mac/
-          cp -R games package-mac/games
-          cp build/icon.png build/icon.icns package-mac/
-          (cd package-mac && npm ci --omit=dev --ignore-scripts)
+          WORK=$(mktemp -d)
+          APP_DIR="$WORK/package-mac"
+          OUT_DIR="$WORK/release-mac"
+          mkdir -p "$APP_DIR" "$ROOT/release-mac"
+          cp -R out "$APP_DIR/out"
+          cp package.json package-lock.json "$APP_DIR/"
+          cp -R games "$APP_DIR/games"
+          cp build/icon.png build/icon.icns "$APP_DIR/"
+          (cd "$APP_DIR" && npm ci --omit=dev --ignore-scripts)
           for ARCH in x64 arm64; do
-            npx --yes @electron/packager@20.3.1 package-mac HostHive \
+            npx --yes @electron/packager@20.3.1 "$APP_DIR" HostHive \
               --platform=darwin \
               --arch="$ARCH" \
-              --out=release-mac \
+              --out="$OUT_DIR" \
               --overwrite \
               --asar \
               --no-prune \
@@ -84,13 +87,14 @@ jobs:
               --app-bundle-id=com.hosthive.app \
               --app-version="$VERSION" \
               --build-version="$VERSION" \
-              --icon="$PWD/build/icon.icns" \
-              --extra-resource=package-mac/games \
-              --extra-resource=package-mac/icon.png \
+              --icon="$ROOT/build/icon.icns" \
+              --extra-resource="$APP_DIR/games" \
+              --extra-resource="$APP_DIR/icon.png" \
               --ignore='/(games|icon\.png|icon\.icns|package-lock\.json)($|/)'
+            cp build/icon.icns "$OUT_DIR/HostHive-darwin-$ARCH/HostHive.app/Contents/Resources/electron.icns"
           done
           for ARCH in x64 arm64; do
-            (cd "release-mac/HostHive-darwin-$ARCH" && zip -qry -y "../HostHive-${VERSION}-${ARCH}-mac.zip" HostHive.app)
+            (cd "$OUT_DIR/HostHive-darwin-$ARCH" && zip -qry -y "$ROOT/release-mac/HostHive-${VERSION}-${ARCH}-mac.zip" HostHive.app)
           done
           ls -lh release-mac/*.zip
       - uses: actions/upload-artifact@v4
