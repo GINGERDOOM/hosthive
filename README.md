@@ -108,9 +108,9 @@ tied to a factorio.com account.
 Download the latest installer from [Releases](https://github.com/GINGERDOOM/hosthive/releases). Builds are
 currently unsigned, so Windows SmartScreen and macOS Gatekeeper will ask for confirmation.
 
-- **Windows** — `HostHive-1.2.0-x64.exe` (installer)
-- **macOS** — `.dmg` (Intel and Apple Silicon)
-- **Linux** — `.AppImage` or `.deb`
+- **Windows** — `HostHive-1.2.0-x64-setup.exe` (installer) or `HostHive-1.2.0-x64-portable.exe`
+- **macOS** — `HostHive-1.2.0-x64.dmg` (Intel) or `HostHive-1.2.0-arm64.dmg` (Apple Silicon)
+- **Linux** — `HostHive-1.2.0-x64.AppImage` or `HostHive-1.2.0-x64.deb`
 
 ### From source
 

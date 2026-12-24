@@ -2,7 +2,7 @@
 
 All notable changes are documented here. HostHive follows [Semantic Versioning](https://semver.org/).
 
-## [1.2.0] — 2026-12-23
+## [1.2.0] — 2026-12-24
 
 ### Added
 

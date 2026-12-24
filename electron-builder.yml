@@ -29,9 +29,9 @@ win:
       arch: [x64]
     - target: portable
       arch: [x64]
-  artifactName: ${productName}-${version}-${arch}.${ext}
 
 nsis:
+  artifactName: ${productName}-${version}-${arch}-setup.${ext}
   oneClick: false
   perMachine: false
   allowElevation: true
@@ -41,6 +41,9 @@ nsis:
   shortcutName: HostHive
   uninstallDisplayName: HostHive
   deleteAppDataOnUninstall: false
+
+portable:
+  artifactName: ${productName}-${version}-${arch}-portable.${ext}
 
 mac:
   icon: build/icon.png
@@ -57,6 +60,7 @@ mac:
 linux:
   icon: build/icon.png
   category: Utility
+  maintainer: The HostHive Contributors <maintainers@hosthive.dev>
   synopsis: Free local game server hosting
   description: Host, play and scale dedicated game servers from your own machine.
   target:
@@ -66,6 +70,6 @@ linux:
 
 publish:
   provider: github
-  owner: hosthive
+  owner: GINGERDOOM
   repo: hosthive
   releaseType: release

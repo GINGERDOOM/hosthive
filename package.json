@@ -3,7 +3,10 @@
   "version": "1.2.0",
   "description": "Host. Play. Scale. — a beautiful, free, open-source desktop app for hosting game servers on your own machine.",
   "license": "MIT",
-  "author": "The HostHive Contributors",
+  "author": {
+    "name": "The HostHive Contributors",
+    "email": "maintainers@hosthive.dev"
+  },
   "homepage": "https://github.com/GINGERDOOM/hosthive",
   "repository": {
     "type": "git",

@@ -22,6 +22,9 @@ jobs:
           - os: ubuntu-latest
             platform: linux
     runs-on: ${{ matrix.os }}
+    env:
+      # No signing certificates are stored in the repo; ship unsigned builds and let the OS warn.
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -42,7 +45,9 @@ jobs:
             release/*.zip
             release/*.AppImage
             release/*.deb
-          if-no-files-found: warn
+            release/*.yml
+            release/*.blockmap
+          if-no-files-found: error
           retention-days: 14
 
   publish:
@@ -56,5 +61,7 @@ jobs:
           path: artifacts
       - uses: softprops/action-gh-release@v2
         with:
+          name: HostHive ${{ github.ref_name }}
           generate_release_notes: true
+          fail_on_unmatched_files: true
           files: artifacts/**/*
